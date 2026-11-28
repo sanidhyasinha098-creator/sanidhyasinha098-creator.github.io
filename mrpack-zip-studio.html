@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mrpack Zip Studio</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23d946ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Crect x='12' y='14' width='40' height='38' rx='7' fill='%23fff'/%3E%3Cpath d='M32 14v30' stroke='%23c026d3' stroke-width='6' stroke-dasharray='6 4'/%3E%3Crect x='26' y='40' width='12' height='14' rx='4' fill='%236d28d9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0916;--p1:#161126;--p2:#1f1834;--line:#33294f;--ink:#efeaff;--mute:#9a90b8;
+--v:#8b5cf6;--m:#d946ef;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--cy:#67e8f9;
+--d:"Bricolage Grotesque",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:radial-gradient(900px 500px at 85% -10%,#3b1d6e55,transparent),radial-gradient(700px 500px at -10% 110%,#7e1d8a40,transparent),var(--bg);
+color:var(--ink);font:14px/1.45 var(--d);padding:0 0 28px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 28px;flex-wrap:wrap}
+.brand{display:flex;gap:14px;align-items:center}
+.blk{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--v),var(--m));box-shadow:inset -5px -5px 0 #0004,inset 5px 5px 0 #fff3,0 6px 24px #8b5cf655}
+.brand b{display:block;font-size:20px;font-weight:800;letter-spacing:-.3px}.brand small{color:var(--mute)}
+#pill{display:flex;gap:9px;align-items:center;background:var(--p1);border:1px solid var(--line);padding:8px 14px;border-radius:99px;max-width:100%;color:var(--mute)}
+#dot{width:9px;height:9px;border-radius:50%;background:var(--mute);flex:none}#dot.run{background:var(--v);animation:pu 1s infinite}
+@keyframes pu{50%{opacity:.25}}
+main{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:18px;padding:0 28px;align-items:start}
+@media(max-width:920px){main{grid-template-columns:1fr;padding:0 16px}.top{padding:16px}}
+.panel{background:linear-gradient(180deg,var(--p2),var(--p1));border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:16px;min-width:0}
+h2{margin:0;font-size:12px;letter-spacing:.4px;color:var(--mute);font-weight:700}
+.tabs{display:flex;background:#0003;border-radius:12px;padding:4px;gap:4px}
+.tabs button{flex:1;border:0;background:none;padding:9px;border-radius:9px;cursor:pointer;font-weight:700;color:var(--mute)}
+.tabs button.on{background:linear-gradient(135deg,var(--v),var(--m));color:#fff}
+#zone{border:2px dashed var(--line);border-radius:16px;padding:26px 14px;text-align:center;cursor:pointer;transition:.15s;background:#0002}
+#zone:hover,#zone.hot{border-color:var(--m);background:#d946ef14;transform:scale(1.01)}
+#zone .big{font-size:34px}#zone b{display:block;font-size:16px;margin-top:4px;word-break:break-all}#zone small{color:var(--mute)}
+.pack h3{margin:0;font-size:18px;word-break:break-word}.pack p{margin:2px 0 12px;color:var(--mute);font-size:12px;word-break:break-word;max-height:54px;overflow:hidden}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{background:#0003;border:1px solid var(--line);border-radius:12px;padding:9px 6px;text-align:center;min-width:0}
+.tile small{display:block;color:var(--mute);font-size:10px}.tile b{font-size:13px;word-break:break-word}
+.seg{display:flex;background:#0003;border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;padding:8px;border-radius:8px;cursor:pointer;font-weight:600;color:var(--mute)}
+.seg button.on{background:var(--v);color:#fff}
+.opts{display:flex;flex-direction:column;gap:12px}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;font-size:13px}
+.sw span small{display:block;color:var(--mute);font-size:11px}
+.sw input{appearance:none;width:40px;height:22px;border-radius:99px;background:#0005;border:1px solid var(--line);position:relative;cursor:pointer;flex:none;transition:.15s}
+.sw input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--mute);transition:.15s}
+.sw input:checked{background:var(--v);border-color:var(--v)}.sw input:checked::after{left:20px;background:#fff}
+.rng{display:flex;align-items:center;gap:12px;font-size:13px}.rng input{flex:1;accent-color:var(--m)}.rng b{width:22px;text-align:right;color:var(--m)}
+input[type=text],select{background:#0004;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
+input[type=text]:focus,select:focus{border-color:var(--v);outline:0}
+.srch{display:none;flex-direction:column;gap:10px}.srch .row{display:flex;gap:8px}.fl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini{border:0;border-radius:10px;background:var(--v);color:#fff;font-weight:700;padding:0 16px;cursor:pointer;min-height:38px}.mini:disabled{opacity:.5;cursor:not-allowed}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:11px}.meta button{background:none;border:0;color:var(--cy);cursor:pointer;font-weight:700}
+#res{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto}
+.hit{display:flex;gap:10px;align-items:center;padding:8px;border-radius:12px;border:1.5px solid transparent;background:#0003;cursor:pointer}
+.hit:hover{border-color:var(--line)}.hit.sel{border-color:var(--m);background:#d946ef14}
+.hit .ico{width:44px;height:44px;border-radius:10px;flex:none;object-fit:cover;background:var(--p2);display:grid;place-items:center;font-size:22px}
+.hit .t{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hit .d{font-size:11px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hit .a{font-size:11px;color:var(--cy)}.hit>div:last-child{min-width:0}
+.empty{text-align:center;color:var(--mute);font-size:12px;padding:16px;white-space:pre-line}
+#pick{display:none;gap:8px}
+.craft{display:grid;grid-template-columns:96px 1fr 96px;gap:14px;align-items:center}
+.slot{aspect-ratio:1;border-radius:14px;background:#0004;border:2px solid var(--line);box-shadow:inset 3px 3px 0 #0006,inset -3px -3px 0 #fff1;display:grid;place-items:center;text-align:center;padding:8px;transition:.2s;min-width:0}
+.slot span{font-size:30px;line-height:1}.slot small{font-size:10px;color:var(--mute);word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.slot.full{border-color:var(--v)}#slotOut.done{border-color:var(--ok);box-shadow:0 0 28px #34d39944,inset 3px 3px 0 #0006}
+.arrow{position:relative;height:30px;background:#0004;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+#fill{height:100%;width:0;background:repeating-linear-gradient(110deg,var(--v) 0 12px,var(--m) 12px 24px);background-size:34px 100%}
+#fill.run{animation:st .8s linear infinite}#fill.done{background:var(--ok);animation:none}
+@keyframes st{to{background-position:34px 0}}
+.arrow b{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;text-shadow:0 1px 3px #000a}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.go{display:flex;gap:8px}.btn{border:0;border-radius:14px;height:54px;font-weight:800;cursor:pointer;background:var(--p2);border:1px solid var(--line);padding:0 18px;transition:.15s}
+.btn:hover:not(:disabled){filter:brightness(1.25)}.btn:disabled{opacity:.45;cursor:not-allowed}
+#go{flex:1;font-size:17px;background:linear-gradient(135deg,var(--v),var(--m));border:0;color:#fff;box-shadow:0 8px 30px #8b5cf644}
+#cancel:hover:not(:disabled){background:var(--bad);color:#000}
+.logh{display:flex;justify-content:space-between;align-items:center}.logh button{background:none;border:0;color:var(--mute);cursor:pointer;font-size:11px}
+#log{background:#0006;border-radius:12px;padding:10px;height:230px;overflow:auto;font:12px/1.55 var(--mono);white-space:pre-wrap;word-break:break-all}
+.ok{color:var(--ok)}.err{color:var(--bad)}.warn{color:var(--warn)}.info{color:var(--cy)}.dim{color:var(--mute)}
+#toasts{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:9}
+.toast{background:var(--p2);border:1px solid var(--line);border-left:4px solid var(--v);padding:10px 14px;border-radius:10px;max-width:340px;box-shadow:0 10px 30px #0008;animation:ti .25s}
+.toast.ok{border-left-color:var(--ok);color:var(--ink)}.toast.err{border-left-color:var(--bad);color:var(--ink)}
+@keyframes ti{from{transform:translateY(10px);opacity:0}}
+input[type=file]{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="blk"></span><div><b>Mrpack Zip Studio</b><small>Turn Modrinth modpacks into plain zip files</small></div></div>
+  <div id="pill"><i id="dot"></i><span id="status">Ready. Drop a .mrpack to begin.</span></div>
+</header>
+<main>
+  <section class="panel">
+    <div class="tabs" id="tabs"><button class="on" data-v="file">My file</button><button data-v="mr">Search Modrinth</button></div>
+    <div class="srch" id="srch">
+      <div class="row"><input type="text" id="q" placeholder="Search modpacks…" spellcheck="false"><button class="mini" id="qGo">Search</button></div>
+      <div class="fl">
+        <select id="fVer"><option value="">Any Minecraft version</option></select>
+        <select id="fLoader"><option value="">Any mod loader</option></select>
+        <select id="fCat"><option value="">Any category</option></select>
+        <select id="sort"><option value="relevance">Relevance</option><option value="downloads">Most downloads</option><option value="follows">Most followed</option><option value="newest">Newest</option><option value="updated">Recently updated</option></select>
+      </div>
+      <div class="meta"><span id="resCount"></span><button id="resetF">Reset filters</button></div>
+      <div id="res"></div>
+      <div id="pick"><select id="ver"></select><button class="mini" id="useBtn">Use pack</button></div>
+    </div>
+    <div id="zone" tabindex="0" role="button"><div class="big" id="zIcon">📦</div><b id="zTitle">Drop a .mrpack here</b><small id="zSub">or click to browse (Ctrl+O)</small></div>
+    <input type="file" id="picker" accept=".mrpack,.zip">
+    <div class="pack"><h3 id="pName">No pack loaded</h3><p id="pSum">Details appear here once you load a pack.</p>
+      <div class="tiles"><div class="tile"><small>Minecraft</small><b id="tMc">—</b></div><div class="tile"><small>Loader</small><b id="tLoader">—</b></div><div class="tile"><small>Mods</small><b id="tMods">—</b></div><div class="tile"><small>Size</small><b id="tSize">—</b></div></div>
+    </div>
+    <div class="opts">
+      <h2>What to include</h2>
+      <div class="seg" id="segT"><button class="on" data-v="client">Client</button><button data-v="server">Server</button><button data-v="both">Both</button></div>
+      <label class="sw"><span>Verify downloads<small>Check each file against its hash</small></span><input type="checkbox" id="verify" checked></label>
+      <label class="sw"><span>Include overrides<small>Configs, scripts and resource files</small></span><input type="checkbox" id="overrides" checked></label>
+      <div class="rng"><span>Parallel downloads</span><input type="range" id="workers" min="1" max="16" value="8"><b id="wVal">8</b></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="craft">
+      <div class="slot" id="slotIn"><div><span>⛏️</span><small id="inName">No pack yet</small></div></div>
+      <div class="arrow"><div id="fill"></div><b id="pct">0%</b></div>
+      <div class="slot" id="slotOut"><div><span>🗜️</span><small id="outName">modpack.zip</small></div></div>
+    </div>
+    <div class="stats">
+      <div class="tile"><small>Speed</small><b id="sSpeed">—</b></div><div class="tile"><small>Time left</small><b id="sEta">—</b></div>
+      <div class="tile"><small>Files</small><b id="sFiles">—</b></div><div class="tile"><small>Downloaded</small><b id="sData">—</b></div>
+    </div>
+    <div><h2 style="margin-bottom:6px">Zip file name</h2><input type="text" id="out" placeholder="modpack.zip" spellcheck="false"></div>
+    <div class="go"><button class="btn" id="go">Convert to zip</button><button class="btn" id="cancel" disabled>Cancel</button><button class="btn" id="again" disabled title="Download the last zip again">⬇</button></div>
+    <div><div class="logh"><h2>Activity</h2><button id="clearLog">Clear</button></div><div id="log"></div></div>
+  </section>
+</main>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), MR="https://api.modrinth.com/v2";
+const ALLOWED=new Set(["cdn.modrinth.com","github.com","raw.githubusercontent.com","gitlab.com"]);
+const NET=/Failed to fetch|NetworkError|Load failed/i, sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let target="client",file=null,packZip=null,index=null,running=false,cancelled=false,abort=null,outManual=false,lastBlob=null,lastName="";
+let st=newSt(),disp=0,samp={t:0,b:0},speed=0;
+function newSt(){return{done:0,total:0,bytes:0,totalBytes:0,zip:0,start:performance.now()}}
+const size=n=>{const u=["B","KB","MB","GB"];let i=0;while(n>=1024&&i<3){n/=1024;i++}return(i?n.toFixed(1):n.toFixed(0))+" "+u[i]};
+const dur=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function safeRel(p){p=String(p).replace(/\\/g,"/");if(p.startsWith("/")||/^[a-zA-Z]:/.test(p))return null;const a=p.split("/").filter(x=>x&&x!==".");return!a.length||a.includes("..")?null:a.join("/")}
+function loaderOf(d){for(const[k,n]of[["fabric-loader","Fabric"],["quilt-loader","Quilt"],["neoforge","NeoForge"],["forge","Forge"]])if(d[k])return[n,d[k]];return["Vanilla",""]}
+function status(t,run){$("status").textContent=t;$("dot").className=run?"run":""}
+function toast(t,k){const e=document.createElement("div");e.className="toast "+(k||"");e.textContent=t;$("toasts").appendChild(e);setTimeout(()=>e.remove(),4200)}
+function log(c,t){const l=document.createElement("div");l.className=c;l.textContent=new Date().toTimeString().slice(0,8)+"  "+t;$("log").appendChild(l);$("log").scrollTop=1e9}
+function saveCfg(){try{localStorage.setItem("mzs",JSON.stringify({target,verify:$("verify").checked,overrides:$("overrides").checked,workers:$("workers").value}))}catch{}}
+function seg(el,cb){el.querySelectorAll("button").forEach(b=>b.onclick=()=>{el.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");cb(b.dataset.v)})}
+function setSeg(el,v){el.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
+try{const c=JSON.parse(localStorage.getItem("mzs")||"{}");if(c.target){target=c.target;setSeg($("segT"),target)}
+ if("verify"in c)$("verify").checked=c.verify;if("overrides"in c)$("overrides").checked=c.overrides;if(c.workers){$("workers").value=c.workers;$("wVal").textContent=c.workers}}catch{}
+seg($("segT"),v=>{target=v;autoOut();saveCfg()});
+["verify","overrides"].forEach(i=>$(i).onchange=saveCfg);
+$("workers").oninput=e=>{$("wVal").textContent=e.target.value;saveCfg()};
+$("out").oninput=()=>outManual=true;$("clearLog").onclick=()=>$("log").innerHTML="";
+function autoOut(f){if(!file||(outManual&&!f))return;if(f)outManual=false;$("out").value=file.name.replace(/\.(mrpack|zip)$/i,"")+(target==="server"?"-server":"")+".zip";$("outName").textContent=$("out").value}
+
+/* loading */
+$("zone").onclick=()=>{if(!running)$("picker").click()};
+$("zone").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("zone").click()}};
+$("picker").onchange=e=>{if(e.target.files[0])loadPack(e.target.files[0]);e.target.value=""};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="o"){e.preventDefault();$("zone").click()}});
+["dragenter","dragover"].forEach(v=>window.addEventListener(v,e=>{e.preventDefault();$("zone").classList.add("hot")}));
+["dragleave","drop"].forEach(v=>window.addEventListener(v,e=>{e.preventDefault();if(v==="drop"||e.target===document.documentElement)$("zone").classList.remove("hot")}));
+window.addEventListener("drop",e=>{if(running)return;const f=e.dataTransfer&&e.dataTransfer.files[0];if(f){showTab("file");loadPack(f)}});
+async function loadPack(f){
+ try{const z=await JSZip.loadAsync(f),en=z.file("modrinth.index.json");if(!en)throw new Error("not a valid .mrpack (modrinth.index.json is missing)");index=JSON.parse(await en.async("string"));packZip=z;file=f}
+ catch(e){status("Couldn't read pack: "+e.message);log("err","Couldn't read "+f.name+": "+e.message);toast("Couldn't read that file: "+e.message,"err");return}
+ const files=index.files||[],deps=index.dependencies||{},tot=files.reduce((s,x)=>s+(x.fileSize||0),0);let over=0;
+ packZip.forEach((p,o)=>{if(!o.dir&&/^(overrides|client-overrides|server-overrides)\//.test(p))over++});
+ const[ln,lv]=loaderOf(deps),mc=deps.minecraft||"unknown";
+ $("pName").textContent=((index.name||f.name)+" "+(index.versionId||"")).trim();$("pSum").textContent=index.summary||"No description.";
+ $("tMc").textContent=mc;$("tLoader").textContent=(ln+" "+lv).trim();$("tMods").textContent=files.length;$("tSize").textContent=size(tot);
+ $("zIcon").textContent="✅";$("zTitle").textContent=f.name;$("zSub").textContent="click to choose a different pack";
+ $("inName").textContent=f.name;$("slotIn").classList.add("full");$("slotOut").classList.remove("done");
+ autoOut(true);st=newSt();disp=0;paint();$("again").disabled=true;
+ status(`Loaded ${index.name||f.name}: ${files.length} files, ${over} override files`);log("info","Loaded "+f.name);log("info",`Minecraft ${mc} on ${(ln+" "+lv).trim()}`);toast("Pack loaded","ok")}
+
+/* modrinth search */
+let tok=0,vers=[],selHit=null,deb=null,tagsDone=false;
+seg($("tabs"),showTab);
+function showTab(t){setSeg($("tabs"),t);$("zone").style.display=t==="file"?"":"none";$("srch").style.display=t==="mr"?"flex":"none";if(t==="mr"){loadTags();if(!$("res").children.length)doSearch()}}
+const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?Math.round(n/1e3)+"k":""+n,tc=t=>t.replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+const LN={fabric:"Fabric",forge:"Forge",neoforge:"NeoForge",quilt:"Quilt"};
+function fill(sel,any,items){const p=sel.value;sel.replaceChildren(new Option(any,""),...items.map(([v,l])=>new Option(l,v)));if(items.some(([v])=>v===p))sel.value=p}
+fill($("fLoader"),"Any mod loader",Object.entries(LN));
+fill($("fCat"),"Any category",["adventure","challenging","combat","kitchen-sink","lightweight","magic","multiplayer","optimization","quests","technology"].map(c=>[c,tc(c)]));
+fill($("fVer"),"Any Minecraft version",["1.21.4","1.21.1","1.20.1","1.19.2","1.18.2","1.16.5","1.12.2","1.8.9"].map(v=>[v,v]));
+async function loadTags(){if(tagsDone)return;tagsDone=true;const g=async p=>{const r=await fetch(MR+p);if(!r.ok)throw 0;return r.json()};
+ try{const v=(await g("/tag/game_version")).filter(x=>x.version_type==="release");if(v.length)fill($("fVer"),"Any Minecraft version",v.map(x=>[x.version,x.version]))}catch{}
+ try{const l=(await g("/tag/loader")).filter(x=>(x.supported_project_types||[]).includes("modpack"));if(l.length)fill($("fLoader"),"Any mod loader",l.map(x=>[x.name,LN[x.name]||tc(x.name)]))}catch{}
+ try{const c=(await g("/tag/category")).filter(x=>x.project_type==="modpack"&&x.header==="categories");if(c.length)fill($("fCat"),"Any category",c.map(x=>[x.name,tc(x.name)]))}catch{}}
+function msg(t){const d=document.createElement("div");d.className="empty";d.textContent=t;$("res").replaceChildren(d)}
+$("qGo").onclick=doSearch;$("q").oninput=()=>{clearTimeout(deb);deb=setTimeout(doSearch,450)};$("q").onkeydown=e=>{if(e.key==="Enter"){clearTimeout(deb);doSearch()}};
+["fVer","fLoader","fCat","sort"].forEach(i=>$(i).onchange=doSearch);
+$("resetF").onclick=()=>{["fVer","fLoader","fCat","q"].forEach(i=>$(i).value="");$("sort").value="relevance";doSearch()};
+async function doSearch(){const t=++tok,g=[["project_type:modpack"]];
+ if($("fVer").value)g.push(["versions:"+$("fVer").value]);if($("fLoader").value)g.push(["categories:"+$("fLoader").value]);if($("fCat").value)g.push(["categories:"+$("fCat").value]);
+ msg("Searching…");$("resCount").textContent="";$("pick").style.display="none";
+ try{const r=await fetch(`${MR}/search?query=${encodeURIComponent($("q").value.trim())}&facets=${encodeURIComponent(JSON.stringify(g))}&limit=20&index=${$("sort").value}`);
+  if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();if(t!==tok)return;
+  $("resCount").textContent=(j.total_hits||0).toLocaleString()+" modpacks found";hits(j.hits||[])}
+ catch(e){if(t===tok)msg("Couldn't reach Modrinth: "+e.message+(NET.test(e.message)?"\n\nIf this page is open inside a preview, network requests are blocked. Open the saved file in your own browser.":""))}}
+function hits(h){if(!h.length)return msg("No modpacks found. Try fewer filters.");const f=document.createDocumentFragment();
+ for(const x of h){const row=document.createElement("div");row.className="hit";let ico;
+  if(x.icon_url){ico=document.createElement("img");ico.src=x.icon_url;ico.alt="";ico.loading="lazy"}else{ico=document.createElement("div");ico.textContent="📦"}ico.className="ico";
+  const m=document.createElement("div"),t=document.createElement("div"),d=document.createElement("div"),a=document.createElement("div");
+  t.className="t";t.textContent=x.title;d.className="d";d.textContent=x.description||"";a.className="a";a.textContent=`by ${x.author} · ⬇ ${fmt(x.downloads||0)}`;
+  m.append(t,d,a);row.append(ico,m);row.onclick=()=>pickHit(x,row);f.appendChild(row)}
+ $("res").replaceChildren(f)}
+async function pickHit(h,row){document.querySelectorAll(".hit.sel").forEach(x=>x.classList.remove("sel"));row.classList.add("sel");selHit=h;vers=[];
+ $("pick").style.display="flex";$("ver").replaceChildren(new Option("Loading versions…",""));$("useBtn").disabled=true;
+ try{const r=await fetch(`${MR}/project/${h.project_id}/version`);if(!r.ok)throw new Error("HTTP "+r.status);
+  const v=(await r.json()).filter(x=>(x.files||[]).some(f=>/\.mrpack$/i.test(f.filename)));if(selHit!==h)return;vers=v;
+  if(!v.length){$("ver").replaceChildren(new Option("No .mrpack versions found",""));return}
+  $("ver").replaceChildren(...v.map((x,i)=>new Option(`${x.version_number} · MC ${(x.game_versions||[]).slice(-2).join(", ")} · ${(x.loaders||[]).join("/")}`,i)));$("useBtn").disabled=false}
+ catch(e){$("ver").replaceChildren(new Option("Couldn't load versions: "+e.message,""))}}
+$("useBtn").onclick=async()=>{if(running)return;const v=vers[$("ver").selectedIndex];if(!v)return;
+ const f=v.files.find(x=>x.primary&&/\.mrpack$/i.test(x.filename))||v.files.find(x=>/\.mrpack$/i.test(x.filename));
+ try{const u=new URL(f.url);if(u.protocol!=="https:"||!ALLOWED.has(u.hostname))throw new Error("untrusted download host");
+  $("useBtn").disabled=true;log("info","Downloading "+f.filename+"…");const r=await fetch(f.url);if(!r.ok)throw new Error("HTTP "+r.status);
+  const total=+r.headers.get("content-length")||f.size||0,rd=r.body.getReader(),ch=[];let got=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;status(`Downloading ${f.filename}… ${total?Math.floor(got/total*100)+"%":size(got)}`,true)}
+  await loadPack(new File(ch,f.filename,{type:"application/zip"}))}
+ catch(e){status("Couldn't download the pack: "+e.message);log("err","Pack download failed: "+e.message);toast("Couldn't download that pack","err")}
+ finally{$("useBtn").disabled=false}};
+
+/* converting */
+$("go").onclick=start;$("cancel").onclick=()=>{cancelled=true;if(abort)abort.abort()};$("again").onclick=()=>{if(lastBlob)save(lastBlob,lastName)};
+function setRun(on){running=on;$("go").disabled=on;$("go").textContent=on?"Working…":"Convert to zip";$("cancel").disabled=!on;$("fill").className=on?"run":"";$("dot").className=on?"run":"";if(on){$("again").disabled=true;$("slotOut").classList.remove("done");loop()}}
+function save(b,n){const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
+async function start(){
+ if(running)return;if(!file){status("Pick a .mrpack first.");toast("Load a .mrpack first","err");return}
+ if(typeof JSZip==="undefined"){status("JSZip failed to load. Check your connection and reload.");return}
+ let name=$("out").value.trim()||"modpack.zip";if(!/\.zip$/i.test(name))name+=".zip";$("out").value=name;$("outName").textContent=name;
+ cancelled=false;abort=new AbortController();st=newSt();disp=0;speed=0;samp={t:performance.now(),b:0};setRun(true);status("Working…",true);log("info","Starting ("+target+")");
+ const t0=performance.now();
+ try{const res=await build();lastBlob=res.blob;lastName=name;st.zip=1;save(res.blob,name);$("again").disabled=false;
+  const took=dur((performance.now()-t0)/1e3);$("slotOut").classList.add("done");
+  if(res.failed.length){status(`Done with ${res.failed.length} missing file(s) · ${size(res.blob.size)} · ${took}`);log("warn",res.failed.length+" file(s) failed. See MISSING_FILES.txt in the zip.");toast(res.failed.length+" file(s) couldn't be downloaded","err")}
+  else{status(`Done · ${size(res.blob.size)} · ${took}`);toast("Zip saved: "+name,"ok")}
+  log("ok","Saved "+name)}
+ catch(e){if(e==="cancelled"||(e&&e.name==="AbortError")){status("Cancelled.");log("warn","Cancelled");st=newSt();disp=0}else{status("Failed: "+((e&&e.message)||e));log("err","Fatal: "+((e&&e.message)||e));toast("Conversion failed","err")}}
+ finally{setRun(false);paint()}}
+const wanted=f=>{const e=f.env||{};return!((target==="client"&&e.client==="unsupported")||(target==="server"&&e.server==="unsupported"))};
+async function build(){
+ const files=(index.files||[]).filter(wanted),skipped=(index.files||[]).length-files.length;if(skipped)log("dim",`Skipped ${skipped} file(s) not needed for ${target}`);
+ const mp=new Set(files.map(f=>safeRel(f.path||"")).filter(Boolean)),over=new Map();
+ if($("overrides").checked){const pre=["overrides/"];if(target!=="server")pre.push("client-overrides/");if(target!=="client")pre.push("server-overrides/");
+  packZip.forEach((p,o)=>{if(o.dir)return;for(const q of pre)if(p.startsWith(q)){const rel=safeRel(p.slice(q.length));if(rel===null)log("warn","Blocked unsafe path: "+p);else if(!mp.has(rel))over.set(rel,o)}})}
+ st.total=files.length;st.totalBytes=files.reduce((s,f)=>s+(f.fileSize||0),0);log("info",`${files.length} files to download, ${over.size} override files to merge`);
+ const out=new JSZip();for(const[rel,o]of over){if(cancelled)throw"cancelled";out.file(rel,await o.async("uint8array"))}
+ if(over.size)log("ok","Merged "+over.size+" override files");
+ const failed=[];let next=0;
+ async function worker(){while(next<files.length&&!cancelled){const f=files[next++],label=safeRel(f.path||"")||f.path||"?";
+  try{const[rel,buf]=await grab(f);out.file(rel,buf,{compression:rel.toLowerCase().endsWith(".jar")?"STORE":"DEFLATE"});log("ok",`✓ ${rel}  (${size(buf.length)})`)}
+  catch(e){if(e==="cancelled"||(e&&e.name==="AbortError"))return;failed.push(label);log("err",`✗ ${label}  —  ${(e&&e.message)||e}`)}
+  st.done++}}
+ await Promise.all(Array.from({length:Math.min(+$("workers").value,Math.max(1,files.length))},worker));if(cancelled)throw"cancelled";
+ if(failed.length)out.file("MISSING_FILES.txt","These files could not be downloaded:\n\n"+failed.join("\n")+"\n");
+ log("info","Zipping…");$("cancel").disabled=true;
+ const blob=await out.generateAsync({type:"blob",compression:"DEFLATE",compressionOptions:{level:6},streamFiles:true},m=>{st.zip=m.percent/100});
+ return{blob,failed}}
+async function grab(entry){
+ const rel=safeRel(entry.path||"");if(!rel)throw new Error("unsafe path blocked");
+ const urls=(entry.downloads||[]).filter(u=>{try{const p=new URL(u);return p.protocol==="https:"&&ALLOWED.has(p.hostname)}catch{return false}});
+ if(!urls.length)throw new Error("no trusted download URL (only https Modrinth/GitHub/GitLab)");
+ let last="unknown error";
+ for(let a=0;a<3;a++){for(const u of urls){if(cancelled)throw"cancelled";
+  try{const r=await fetch(u,{signal:abort.signal});if(!r.ok)throw new Error("HTTP "+r.status);const rd=r.body.getReader(),ch=[];let got=0;
+   for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;st.bytes+=value.length}
+   const buf=new Uint8Array(got);let off=0;for(const c of ch){buf.set(c,off);off+=c.length}
+   if($("verify").checked)await verify(buf,entry.hashes||{});return[rel,buf]}
+  catch(e){if(cancelled||e==="cancelled"||(e&&e.name==="AbortError"))throw"cancelled";last=(e&&e.message)||String(e);if(NET.test(last))last+=" (blocked by the browser; GitHub/GitLab links often fail CORS)"}}
+  await sleep(800*(a+1))}
+ throw new Error(last)}
+async function verify(buf,h){if(!(window.crypto&&crypto.subtle))return;const hex=a=>[...new Uint8Array(a)].map(b=>b.toString(16).padStart(2,"0")).join("");
+ if(h.sha512){if(hex(await crypto.subtle.digest("SHA-512",buf))!==h.sha512.toLowerCase())throw new Error("sha512 mismatch")}
+ else if(h.sha1){if(hex(await crypto.subtle.digest("SHA-1",buf))!==h.sha1.toLowerCase())throw new Error("sha1 mismatch")}}
+
+/* progress (the animation loop only runs while converting) */
+function frac(){const dl=st.totalBytes>0?Math.min(1,st.bytes/st.totalBytes):(st.total?st.done/st.total:0);return .85*dl+.15*st.zip}
+function paint(){
+ const now=performance.now();let t=running?frac():(st.zip>=1?1:0);disp+=(t-disp)*.2;if(Math.abs(t-disp)<.001)disp=t;
+ const s=Math.min(1,Math.max(0,disp));$("fill").style.width=s*100+"%";$("fill").classList.toggle("done",!running&&s>=1);$("pct").textContent=Math.floor(s*100)+"%";
+ if(running){if(now-samp.t>=600){const i=(st.bytes-samp.b)/((now-samp.t)/1e3);speed=speed===0?i:speed*.6+i*.4;samp={t:now,b:st.bytes}}
+  const el=(now-st.start)/1e3,eta=t>.02?(1-t)/t*el:null;
+  $("sSpeed").textContent=size(speed)+"/s";$("sEta").textContent=eta===null?"…":dur(eta);$("sFiles").textContent=st.total?`${st.done}/${st.total}`:"—";$("sData").textContent=size(st.bytes)}
+ else if(!st.total){["sSpeed","sEta","sFiles","sData"].forEach(i=>$(i).textContent="—")}
+ else if(s>=1){$("sEta").textContent="0:00";$("sFiles").textContent=`${st.done}/${st.total}`}}
+function loop(){paint();if(running)requestAnimationFrame(loop)}
+paint();
+</script>
+</body>
+</html>
